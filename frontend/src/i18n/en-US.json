@@ -1,0 +1,189 @@
+{
+  "app": {
+    "name": "Fleet Manager",
+    "tagline": "Intelligent Fleet Management"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "vehicles": "Vehicles",
+    "drivers": "Drivers",
+    "expenses": "Expenses",
+    "maintenances": "Maintenances",
+    "documents": "Documents",
+    "alerts": "Alerts",
+    "users": "Users"
+  },
+  "auth": {
+    "login": "Sign in",
+    "logout": "Sign out",
+    "register": "Create account",
+    "email": "Email",
+    "password": "Password",
+    "confirmPassword": "Confirm password",
+    "name": "Name",
+    "loginTitle": "Sign in",
+    "loginSubtitle": "Enter your credentials to continue",
+    "registerTitle": "Create account",
+    "registerSubtitle": "Fill in the details to register",
+    "alreadyHaveAccount": "Already have an account?",
+    "dontHaveAccount": "Don't have an account?",
+    "loggingIn": "Signing in...",
+    "registering": "Creating account...",
+    "invalidCredentials": "Invalid credentials. Please try again."
+  },
+  "common": {
+    "save": "Save",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "edit": "Edit",
+    "create": "Create",
+    "search": "Search",
+    "filter": "Filter",
+    "loading": "Loading...",
+    "noResults": "No results found",
+    "confirmDelete": "Are you sure you want to delete?",
+    "yes": "Yes",
+    "no": "No",
+    "back": "Back",
+    "details": "Details",
+    "actions": "Actions",
+    "status": "Status",
+    "date": "Date",
+    "total": "Total",
+    "page": "Page",
+    "of": "of"
+  },
+  "vehicles": {
+    "title": "Vehicles",
+    "description": "Manage your fleet vehicles",
+    "new": "New Vehicle",
+    "plate": "Plate",
+    "brand": "Brand",
+    "model": "Model",
+    "year": "Year",
+    "color": "Color",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive",
+      "MAINTENANCE": "Maintenance"
+    }
+  },
+  "drivers": {
+    "title": "Drivers",
+    "description": "Manage fleet drivers",
+    "new": "New Driver",
+    "name": "Name",
+    "cnhNumber": "Driver License No.",
+    "cnhExpiry": "License Expiry",
+    "phone": "Phone",
+    "email": "Email",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Active",
+      "INACTIVE": "Inactive"
+    }
+  },
+  "expenses": {
+    "title": "Expenses",
+    "description": "Fleet financial control",
+    "new": "New Expense",
+    "vehicle": "Vehicle",
+    "type": "Type",
+    "amount": "Amount",
+    "description": "Description",
+    "date": "Date",
+    "types": {
+      "FUEL": "Fuel",
+      "PARTS": "Parts",
+      "SERVICES": "Services",
+      "FINES": "Fines",
+      "IPVA": "Vehicle Tax",
+      "INSURANCE": "Insurance",
+      "OTHER": "Other"
+    }
+  },
+  "maintenances": {
+    "title": "Maintenances",
+    "description": "Preventive and corrective maintenance control",
+    "new": "New Maintenance",
+    "vehicle": "Vehicle",
+    "type": "Type",
+    "description": "Description",
+    "status": "Status",
+    "scheduledDate": "Scheduled Date",
+    "completedDate": "Completion Date",
+    "cost": "Cost",
+    "types": {
+      "PREVENTIVE": "Preventive",
+      "CORRECTIVE": "Corrective"
+    },
+    "statuses": {
+      "SCHEDULED": "Scheduled",
+      "COMPLETED": "Completed",
+      "OVERDUE": "Overdue"
+    }
+  },
+  "documents": {
+    "title": "Documents",
+    "description": "Document and expiry date control",
+    "new": "New Document",
+    "ownerType": "Type",
+    "type": "Document",
+    "number": "Number",
+    "issueDate": "Issue Date",
+    "expiryDate": "Expiry Date",
+    "ownerTypes": {
+      "VEHICLE": "Vehicle",
+      "DRIVER": "Driver"
+    }
+  },
+  "alerts": {
+    "title": "Alert Center",
+    "description": "Documents and maintenances nearing expiry",
+    "noAlerts": "No active alerts",
+    "daysUntilExpiry": "day(s) until expiry",
+    "severities": {
+      "CRITICAL": "Critical",
+      "WARNING": "Warning",
+      "INFO": "Info"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Fleet overview",
+    "totalVehicles": "Total Vehicles",
+    "activeVehicles": "Active Vehicles",
+    "totalDrivers": "Total Drivers",
+    "activeDrivers": "Active Drivers",
+    "totalExpenses": "This Month's Expenses",
+    "pendingMaintenances": "Pending Maintenances",
+    "overdueMaintenances": "Overdue Maintenances",
+    "expiringDocuments": "Expiring Documents",
+    "expensesByMonth": "Expenses by Month",
+    "expensesByVehicle": "Expenses by Vehicle",
+    "expensesByType": "Expenses by Type",
+    "maintenanceStatus": "Maintenance Status"
+  },
+  "users": {
+    "title": "Users",
+    "description": "System user management",
+    "new": "New User",
+    "name": "Name",
+    "email": "Email",
+    "role": "Role",
+    "roles": {
+      "ADMIN": "Administrator",
+      "MANAGER": "Manager",
+      "OPERATOR": "Operator"
+    }
+  },
+  "errors": {
+    "required": "Required field",
+    "invalidEmail": "Invalid email",
+    "minLength": "Minimum {{min}} characters",
+    "serverError": "Internal error. Please try again.",
+    "notFound": "Record not found",
+    "conflict": "A record with this data already exists"
+  }
+}

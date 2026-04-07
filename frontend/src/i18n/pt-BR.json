@@ -1,0 +1,189 @@
+{
+  "app": {
+    "name": "Fleet Manager",
+    "tagline": "Gestão Inteligente de Frotas"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "vehicles": "Veículos",
+    "drivers": "Motoristas",
+    "expenses": "Despesas",
+    "maintenances": "Manutenções",
+    "documents": "Documentos",
+    "alerts": "Alertas",
+    "users": "Usuários"
+  },
+  "auth": {
+    "login": "Entrar",
+    "logout": "Sair",
+    "register": "Criar conta",
+    "email": "E-mail",
+    "password": "Senha",
+    "confirmPassword": "Confirmar senha",
+    "name": "Nome",
+    "loginTitle": "Entrar",
+    "loginSubtitle": "Acesse sua conta para continuar",
+    "registerTitle": "Criar conta",
+    "registerSubtitle": "Preencha os dados para se registrar",
+    "alreadyHaveAccount": "Já tem conta?",
+    "dontHaveAccount": "Não tem conta?",
+    "loggingIn": "Entrando...",
+    "registering": "Criando conta...",
+    "invalidCredentials": "Credenciais inválidas. Tente novamente."
+  },
+  "common": {
+    "save": "Salvar",
+    "cancel": "Cancelar",
+    "delete": "Excluir",
+    "edit": "Editar",
+    "create": "Criar",
+    "search": "Buscar",
+    "filter": "Filtrar",
+    "loading": "Carregando...",
+    "noResults": "Nenhum resultado encontrado",
+    "confirmDelete": "Tem certeza que deseja excluir?",
+    "yes": "Sim",
+    "no": "Não",
+    "back": "Voltar",
+    "details": "Detalhes",
+    "actions": "Ações",
+    "status": "Status",
+    "date": "Data",
+    "total": "Total",
+    "page": "Página",
+    "of": "de"
+  },
+  "vehicles": {
+    "title": "Veículos",
+    "description": "Gerencie a frota de veículos",
+    "new": "Novo Veículo",
+    "plate": "Placa",
+    "brand": "Marca",
+    "model": "Modelo",
+    "year": "Ano",
+    "color": "Cor",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo",
+      "MAINTENANCE": "Manutenção"
+    }
+  },
+  "drivers": {
+    "title": "Motoristas",
+    "description": "Gerencie os motoristas da frota",
+    "new": "Novo Motorista",
+    "name": "Nome",
+    "cnhNumber": "Número CNH",
+    "cnhExpiry": "Vencimento CNH",
+    "phone": "Telefone",
+    "email": "E-mail",
+    "status": "Status",
+    "statuses": {
+      "ACTIVE": "Ativo",
+      "INACTIVE": "Inativo"
+    }
+  },
+  "expenses": {
+    "title": "Despesas",
+    "description": "Controle financeiro da frota",
+    "new": "Nova Despesa",
+    "vehicle": "Veículo",
+    "type": "Tipo",
+    "amount": "Valor",
+    "description": "Descrição",
+    "date": "Data",
+    "types": {
+      "FUEL": "Combustível",
+      "PARTS": "Peças",
+      "SERVICES": "Serviços",
+      "FINES": "Multas",
+      "IPVA": "IPVA",
+      "INSURANCE": "Seguro",
+      "OTHER": "Outros"
+    }
+  },
+  "maintenances": {
+    "title": "Manutenções",
+    "description": "Controle de manutenções preventivas e corretivas",
+    "new": "Nova Manutenção",
+    "vehicle": "Veículo",
+    "type": "Tipo",
+    "description": "Descrição",
+    "status": "Status",
+    "scheduledDate": "Data Agendada",
+    "completedDate": "Data Conclusão",
+    "cost": "Custo",
+    "types": {
+      "PREVENTIVE": "Preventiva",
+      "CORRECTIVE": "Corretiva"
+    },
+    "statuses": {
+      "SCHEDULED": "Agendado",
+      "COMPLETED": "Concluído",
+      "OVERDUE": "Atrasado"
+    }
+  },
+  "documents": {
+    "title": "Documentos",
+    "description": "Controle de documentos e vencimentos",
+    "new": "Novo Documento",
+    "ownerType": "Tipo",
+    "type": "Documento",
+    "number": "Número",
+    "issueDate": "Data Emissão",
+    "expiryDate": "Vencimento",
+    "ownerTypes": {
+      "VEHICLE": "Veículo",
+      "DRIVER": "Motorista"
+    }
+  },
+  "alerts": {
+    "title": "Central de Alertas",
+    "description": "Documentos e manutenções próximas ao vencimento",
+    "noAlerts": "Nenhum alerta ativo",
+    "daysUntilExpiry": "dia(s) para vencer",
+    "severities": {
+      "CRITICAL": "Crítico",
+      "WARNING": "Atenção",
+      "INFO": "Info"
+    }
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "description": "Visão geral da frota",
+    "totalVehicles": "Total de Veículos",
+    "activeVehicles": "Veículos Ativos",
+    "totalDrivers": "Total de Motoristas",
+    "activeDrivers": "Motoristas Ativos",
+    "totalExpenses": "Despesas do Mês",
+    "pendingMaintenances": "Manutenções Pendentes",
+    "overdueMaintenances": "Manutenções Atrasadas",
+    "expiringDocuments": "Documentos Vencendo",
+    "expensesByMonth": "Despesas por Mês",
+    "expensesByVehicle": "Despesas por Veículo",
+    "expensesByType": "Despesas por Tipo",
+    "maintenanceStatus": "Status de Manutenções"
+  },
+  "users": {
+    "title": "Usuários",
+    "description": "Gerenciamento de usuários do sistema",
+    "new": "Novo Usuário",
+    "name": "Nome",
+    "email": "E-mail",
+    "role": "Perfil",
+    "roles": {
+      "ADMIN": "Administrador",
+      "MANAGER": "Gestor",
+      "OPERATOR": "Operador"
+    }
+  },
+  "errors": {
+    "required": "Campo obrigatório",
+    "invalidEmail": "E-mail inválido",
+    "minLength": "Mínimo {{min}} caracteres",
+    "serverError": "Erro interno. Tente novamente.",
+    "notFound": "Registro não encontrado",
+    "conflict": "Já existe um registro com esses dados"
+  }
+}
