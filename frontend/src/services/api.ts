@@ -40,19 +40,29 @@ export interface Vehicle {
   model: string
   year: number
   color?: string
+  renavam?: string
+  chassis?: string
+  fuelType?: string
+  mileage?: number
   status: VehicleStatus
+  notes?: string
   createdAt: string
+  updatedAt?: string
 }
 
 export interface Driver {
   id: string
   name: string
   cnhNumber: string
+  cnhCategory?: string
   cnhExpiry: string
+  cpf?: string
   phone?: string
   email?: string
   status: DriverStatus
+  notes?: string
   createdAt: string
+  updatedAt?: string
 }
 
 export interface Expense {
@@ -107,15 +117,11 @@ export interface Alert {
 }
 
 export interface DashboardSummary {
-  totalVehicles: number
-  activeVehicles: number
-  totalDrivers: number
-  activeDrivers: number
-  totalExpensesThisMonth: number
-  totalExpensesLastMonth: number
-  pendingMaintenances: number
-  overdueMaintenances: number
-  expiringDocuments: number
+  vehicles: { total: number; active: number }
+  drivers: { total: number; active: number }
+  expenses: { last30Days: number }
+  maintenances: { pending: number }
+  alerts: { total: number; critical: number }
 }
 
 export interface ExpenseByMonth {

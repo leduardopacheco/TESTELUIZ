@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { useAuth } from '@/hooks/useAuth'
 import { authApi } from '@/services/api'
@@ -7,23 +8,24 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-const registerSchema = z
-  .object({
-    name: z.string().min(2, 'Nome deve ter ao menos 2 caracteres'),
-    email: z.string().email('E-mail inválido'),
-    password: z.string().min(8, 'Senha deve ter ao menos 8 caracteres'),
-    confirmPassword: z.string(),
-  })
-  .refine(data => data.password === data.confirmPassword, {
-    message: 'As senhas não coincidem',
-    path: ['confirmPassword'],
-  })
-
-type RegisterForm = z.infer<typeof registerSchema>
-
 export function RegisterPage() {
   const navigate = useNavigate()
   const { login } = useAuth()
+  const { t } = useTranslation()
+
+  const registerSchema = z
+    .object({
+      name: z.string().min(2, t('errors.minLength', { min: 2 })),
+      email: z.string().email(t('errors.invalidEmail')),
+      password: z.string().min(8, t('errors.minLength', { min: 8 })),
+      confirmPassword: z.string(),
+    })
+    .refine(data => data.password === data.confirmPassword, {
+      message: t('errors.required'),
+      path: ['confirmPassword'],
+    })
+
+  type RegisterForm = z.infer<typeof registerSchema>
 
   const [form, setForm] = useState<RegisterForm>({
     name: '',
@@ -61,9 +63,8 @@ export function RegisterPage() {
       const { user, token } = await authApi.register(form.name, form.email, form.password)
       login(user, token)
       navigate('/dashboard')
-    } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : 'Erro ao criar conta. Tente novamente.'
-      setApiError(msg)
+    } catch {
+      setApiError(t('auth.registerError'))
     } finally {
       setLoading(false)
     }
@@ -72,17 +73,17 @@ export function RegisterPage() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-foreground">Criar conta</h2>
-        <p className="text-sm text-muted-foreground mt-1">Preencha os dados para se registrar</p>
+        <h2 className="text-xl font-semibold text-foreground">{t('auth.registerTitle')}</h2>
+        <p className="text-sm text-muted-foreground mt-1">{t('auth.registerSubtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="name">Nome</Label>
+          <Label htmlFor="name">{t('auth.name')}</Label>
           <Input
             id="name"
             name="name"
-            placeholder="Seu nome completo"
+            placeholder={t('auth.name')}
             value={form.name}
             onChange={handleChange}
             disabled={loading}
@@ -91,7 +92,7 @@ export function RegisterPage() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="email">E-mail</Label>
+          <Label htmlFor="email">{t('auth.email')}</Label>
           <Input
             id="email"
             name="email"
@@ -105,12 +106,12 @@ export function RegisterPage() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password">Senha</Label>
+          <Label htmlFor="password">{t('auth.password')}</Label>
           <Input
             id="password"
             name="password"
             type="password"
-            placeholder="Mínimo 8 caracteres"
+            placeholder={t('errors.minLength', { min: 8 })}
             value={form.password}
             onChange={handleChange}
             disabled={loading}
@@ -119,12 +120,12 @@ export function RegisterPage() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="confirmPassword">Confirmar senha</Label>
+          <Label htmlFor="confirmPassword">{t('auth.confirmPassword')}</Label>
           <Input
             id="confirmPassword"
             name="confirmPassword"
             type="password"
-            placeholder="Repita a senha"
+            placeholder={t('auth.confirmPassword')}
             value={form.confirmPassword}
             onChange={handleChange}
             disabled={loading}
@@ -141,14 +142,14 @@ export function RegisterPage() {
         )}
 
         <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? 'Criando conta...' : 'Criar conta'}
+          {loading ? t('common.loading') : t('auth.register')}
         </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground mt-6">
-        Já tem conta?{' '}
+        {t('auth.alreadyHaveAccount')}{' '}
         <Link to="/login" className="text-primary hover:underline font-medium">
-          Entrar
+          {t('auth.login')}
         </Link>
       </p>
     </div>

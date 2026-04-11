@@ -10,6 +10,12 @@ import { AuthLayout } from '@/components/layout/AuthLayout'
 import { LoginPage } from '@/pages/auth/LoginPage'
 import { RegisterPage } from '@/pages/auth/RegisterPage'
 
+// Pages
+import { DashboardPage } from '@/pages/DashboardPage'
+import { VehiclesPage } from '@/pages/VehiclesPage'
+import { VehicleDetailPage } from '@/pages/VehicleDetailPage'
+import { DriversPage } from '@/pages/DriversPage'
+
 // Placeholder page for routes not yet implemented
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
@@ -59,15 +65,15 @@ export function AppRouter() {
 
           {/* Dashboard – ADMIN e MANAGER */}
           <Route element={<RoleGuard roles={['ADMIN', 'MANAGER']} />}>
-            <Route path="/dashboard" element={<ComingSoon title="Dashboard" />} />
+            <Route path="/dashboard" element={<DashboardPage />} />
           </Route>
 
           {/* Vehicles */}
-          <Route path="/vehicles" element={<ComingSoon title="Veículos" />} />
-          <Route path="/vehicles/:id" element={<ComingSoon title="Detalhe do Veículo" />} />
+          <Route path="/vehicles" element={<VehiclesPage />} />
+          <Route path="/vehicles/:id" element={<VehicleDetailPage />} />
 
           {/* Drivers */}
-          <Route path="/drivers" element={<ComingSoon title="Motoristas" />} />
+          <Route path="/drivers" element={<DriversPage />} />
 
           {/* Expenses */}
           <Route path="/expenses" element={<ComingSoon title="Despesas" />} />

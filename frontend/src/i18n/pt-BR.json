@@ -29,7 +29,9 @@
     "dontHaveAccount": "Não tem conta?",
     "loggingIn": "Entrando...",
     "registering": "Criando conta...",
-    "invalidCredentials": "Credenciais inválidas. Tente novamente."
+    "invalidCredentials": "Credenciais inválidas. Tente novamente.",
+    "demoCredentials": "Credenciais de demonstração",
+    "registerError": "Erro ao criar conta. Tente novamente."
   },
   "common": {
     "save": "Salvar",
@@ -151,17 +153,20 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "description": "Visão geral da frota",
-    "totalVehicles": "Total de Veículos",
+    "description": "Visão geral da frota e indicadores financeiros",
     "activeVehicles": "Veículos Ativos",
-    "totalDrivers": "Total de Motoristas",
+    "ofVehiclesRegistered": "de {{total}} veículos cadastrados",
     "activeDrivers": "Motoristas Ativos",
-    "totalExpenses": "Despesas do Mês",
+    "ofDriversRegistered": "de {{total}} motoristas cadastrados",
+    "expenses30Days": "Despesas (30 dias)",
+    "last30Days": "Últimos 30 dias",
     "pendingMaintenances": "Manutenções Pendentes",
-    "overdueMaintenances": "Manutenções Atrasadas",
-    "expiringDocuments": "Documentos Vencendo",
+    "scheduledOrOverdue": "Agendadas ou atrasadas",
+    "criticalAlerts": "Alertas Críticos",
+    "ofActiveAlerts": "de {{total}} alertas ativos",
+    "noData": "Nenhum dado disponível",
     "expensesByMonth": "Despesas por Mês",
-    "expensesByVehicle": "Despesas por Veículo",
+    "topVehiclesByCost": "Top Veículos por Custo",
     "expensesByType": "Despesas por Tipo",
     "maintenanceStatus": "Status de Manutenções"
   },

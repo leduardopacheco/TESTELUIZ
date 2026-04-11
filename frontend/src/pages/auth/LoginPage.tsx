@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { z } from 'zod'
 import { useAuth } from '@/hooks/useAuth'
 import { authApi } from '@/services/api'
@@ -7,16 +8,17 @@ import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 
-const loginSchema = z.object({
-  email: z.string().email('E-mail inválido'),
-  password: z.string().min(1, 'Senha obrigatória'),
-})
-
-type LoginForm = z.infer<typeof loginSchema>
-
 export function LoginPage() {
   const navigate = useNavigate()
   const { login } = useAuth()
+  const { t } = useTranslation()
+
+  const loginSchema = z.object({
+    email: z.string().email(t('errors.invalidEmail')),
+    password: z.string().min(1, t('errors.required')),
+  })
+
+  type LoginForm = z.infer<typeof loginSchema>
 
   const [form, setForm] = useState<LoginForm>({ email: '', password: '' })
   const [errors, setErrors] = useState<Partial<LoginForm>>({})
@@ -47,10 +49,8 @@ export function LoginPage() {
       const { user, token } = await authApi.login(form.email, form.password)
       login(user, token)
       navigate('/dashboard')
-    } catch (err: unknown) {
-      const msg =
-        err instanceof Error ? err.message : 'Credenciais inválidas. Tente novamente.'
-      setApiError(msg)
+    } catch {
+      setApiError(t('auth.invalidCredentials'))
     } finally {
       setLoading(false)
     }
@@ -59,15 +59,13 @@ export function LoginPage() {
   return (
     <div>
       <div className="mb-6">
-        <h2 className="text-xl font-semibold text-foreground">Entrar</h2>
-        <p className="text-sm text-muted-foreground mt-1">
-          Acesse sua conta para continuar
-        </p>
+        <h2 className="text-xl font-semibold text-foreground">{t('auth.loginTitle')}</h2>
+        <p className="text-sm text-muted-foreground mt-1">{t('auth.loginSubtitle')}</p>
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div className="space-y-2">
-          <Label htmlFor="email">E-mail</Label>
+          <Label htmlFor="email">{t('auth.email')}</Label>
           <Input
             id="email"
             name="email"
@@ -82,7 +80,7 @@ export function LoginPage() {
         </div>
 
         <div className="space-y-2">
-          <Label htmlFor="password">Senha</Label>
+          <Label htmlFor="password">{t('auth.password')}</Label>
           <Input
             id="password"
             name="password"
@@ -103,20 +101,19 @@ export function LoginPage() {
         )}
 
         <Button type="submit" className="w-full" disabled={loading}>
-          {loading ? 'Entrando...' : 'Entrar'}
+          {loading ? t('common.loading') : t('auth.login')}
         </Button>
       </form>
 
       <p className="text-center text-sm text-muted-foreground mt-6">
-        Não tem conta?{' '}
+        {t('auth.dontHaveAccount')}{' '}
         <Link to="/register" className="text-primary hover:underline font-medium">
-          Criar conta
+          {t('auth.register')}
         </Link>
       </p>
 
-      {/* Dev hint */}
       <div className="mt-6 p-3 rounded-md bg-muted text-xs text-muted-foreground space-y-1">
-        <p className="font-medium">Credenciais de demonstração:</p>
+        <p className="font-medium">{t('auth.demoCredentials')}:</p>
         <p>admin@fleet.com · Fleet@2026 (Admin)</p>
         <p>manager@fleet.com · Fleet@2026 (Gestor)</p>
         <p>operator@fleet.com · Fleet@2026 (Operador)</p>

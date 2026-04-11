@@ -1,4 +1,5 @@
 import { NavLink } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import {
   LayoutDashboard,
   Car,
@@ -17,64 +18,25 @@ import { Separator } from '@/components/ui/separator'
 
 interface NavItem {
   path: string
-  label: string
+  labelKey: string
   icon: React.ComponentType<{ className?: string }>
   roles: UserRole[]
 }
 
 const navItems: NavItem[] = [
-  {
-    path: '/dashboard',
-    label: 'Dashboard',
-    icon: LayoutDashboard,
-    roles: ['ADMIN', 'MANAGER'],
-  },
-  {
-    path: '/vehicles',
-    label: 'Veículos',
-    icon: Car,
-    roles: ['ADMIN', 'MANAGER', 'OPERATOR'],
-  },
-  {
-    path: '/drivers',
-    label: 'Motoristas',
-    icon: Users,
-    roles: ['ADMIN', 'MANAGER', 'OPERATOR'],
-  },
-  {
-    path: '/expenses',
-    label: 'Despesas',
-    icon: DollarSign,
-    roles: ['ADMIN', 'MANAGER', 'OPERATOR'],
-  },
-  {
-    path: '/maintenances',
-    label: 'Manutenções',
-    icon: Wrench,
-    roles: ['ADMIN', 'MANAGER', 'OPERATOR'],
-  },
-  {
-    path: '/documents',
-    label: 'Documentos',
-    icon: FileText,
-    roles: ['ADMIN', 'MANAGER', 'OPERATOR'],
-  },
-  {
-    path: '/alerts',
-    label: 'Alertas',
-    icon: Bell,
-    roles: ['ADMIN', 'MANAGER', 'OPERATOR'],
-  },
-  {
-    path: '/users',
-    label: 'Usuários',
-    icon: Shield,
-    roles: ['ADMIN'],
-  },
+  { path: '/dashboard', labelKey: 'nav.dashboard', icon: LayoutDashboard, roles: ['ADMIN', 'MANAGER'] },
+  { path: '/vehicles', labelKey: 'nav.vehicles', icon: Car, roles: ['ADMIN', 'MANAGER', 'OPERATOR'] },
+  { path: '/drivers', labelKey: 'nav.drivers', icon: Users, roles: ['ADMIN', 'MANAGER', 'OPERATOR'] },
+  { path: '/expenses', labelKey: 'nav.expenses', icon: DollarSign, roles: ['ADMIN', 'MANAGER', 'OPERATOR'] },
+  { path: '/maintenances', labelKey: 'nav.maintenances', icon: Wrench, roles: ['ADMIN', 'MANAGER', 'OPERATOR'] },
+  { path: '/documents', labelKey: 'nav.documents', icon: FileText, roles: ['ADMIN', 'MANAGER', 'OPERATOR'] },
+  { path: '/alerts', labelKey: 'nav.alerts', icon: Bell, roles: ['ADMIN', 'MANAGER', 'OPERATOR'] },
+  { path: '/users', labelKey: 'nav.users', icon: Shield, roles: ['ADMIN'] },
 ]
 
 export function Sidebar() {
   const { user } = useAuth()
+  const { t } = useTranslation()
 
   const visibleItems = navItems.filter(item =>
     item.roles.includes(user?.role as UserRole)
@@ -88,8 +50,8 @@ export function Sidebar() {
           <Truck className="w-5 h-5 text-primary-foreground" />
         </div>
         <div>
-          <p className="text-white font-semibold text-sm leading-tight">Fleet Manager</p>
-          <p className="text-slate-400 text-xs">Gestão de Frotas</p>
+          <p className="text-white font-semibold text-sm leading-tight">{t('app.name')}</p>
+          <p className="text-slate-400 text-xs">{t('app.tagline')}</p>
         </div>
       </div>
 
@@ -111,7 +73,7 @@ export function Sidebar() {
             }
           >
             <item.icon className="w-4 h-4 flex-shrink-0" />
-            {item.label}
+            {t(item.labelKey)}
           </NavLink>
         ))}
       </nav>

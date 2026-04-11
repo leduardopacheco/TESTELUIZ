@@ -29,7 +29,9 @@
     "dontHaveAccount": "Don't have an account?",
     "loggingIn": "Signing in...",
     "registering": "Creating account...",
-    "invalidCredentials": "Invalid credentials. Please try again."
+    "invalidCredentials": "Invalid credentials. Please try again.",
+    "demoCredentials": "Demo credentials",
+    "registerError": "Error creating account. Please try again."
   },
   "common": {
     "save": "Save",
@@ -151,17 +153,20 @@
   },
   "dashboard": {
     "title": "Dashboard",
-    "description": "Fleet overview",
-    "totalVehicles": "Total Vehicles",
+    "description": "Fleet overview and financial indicators",
     "activeVehicles": "Active Vehicles",
-    "totalDrivers": "Total Drivers",
+    "ofVehiclesRegistered": "of {{total}} registered vehicles",
     "activeDrivers": "Active Drivers",
-    "totalExpenses": "This Month's Expenses",
+    "ofDriversRegistered": "of {{total}} registered drivers",
+    "expenses30Days": "Expenses (30 days)",
+    "last30Days": "Last 30 days",
     "pendingMaintenances": "Pending Maintenances",
-    "overdueMaintenances": "Overdue Maintenances",
-    "expiringDocuments": "Expiring Documents",
+    "scheduledOrOverdue": "Scheduled or overdue",
+    "criticalAlerts": "Critical Alerts",
+    "ofActiveAlerts": "of {{total}} active alerts",
+    "noData": "No data available",
     "expensesByMonth": "Expenses by Month",
-    "expensesByVehicle": "Expenses by Vehicle",
+    "topVehiclesByCost": "Top Vehicles by Cost",
     "expensesByType": "Expenses by Type",
     "maintenanceStatus": "Maintenance Status"
   },
