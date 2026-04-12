@@ -1,9 +1,11 @@
 import { Bell, LogOut } from 'lucide-react'
 import { useNavigate } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
+import { useQuery } from '@tanstack/react-query'
 import { useAuth } from '@/hooks/useAuth'
 import { Button } from '@/components/ui/button'
 import { setLanguage, getCurrentLanguage } from '@/i18n'
+import { alertsApi } from '@/services/api'
 
 function LanguageToggle() {
   const { i18n } = useTranslation()
@@ -27,6 +29,34 @@ function LanguageToggle() {
   )
 }
 
+function AlertBell() {
+  const { t } = useTranslation()
+  const navigate = useNavigate()
+  const { data } = useQuery({
+    queryKey: ['alerts-count'],
+    queryFn: () => alertsApi.count(),
+    refetchInterval: 60_000,
+  })
+  const count = data?.count ?? 0
+
+  return (
+    <Button
+      variant="ghost"
+      size="icon"
+      onClick={() => navigate('/alerts')}
+      title={t('alerts.title')}
+      className="relative"
+    >
+      <Bell className="h-5 w-5" />
+      {count > 0 && (
+        <span className="absolute -top-1 -right-1 h-4 min-w-4 px-1 rounded-full bg-destructive text-destructive-foreground text-[10px] font-bold flex items-center justify-center">
+          {count > 99 ? '99+' : count}
+        </span>
+      )}
+    </Button>
+  )
+}
+
 export function Header() {
   const { user, logout } = useAuth()
   const { t } = useTranslation()
@@ -46,14 +76,7 @@ export function Header() {
 
         <div className="w-px h-6 bg-border mx-1" />
 
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => navigate('/alerts')}
-          title={t('alerts.title')}
-        >
-          <Bell className="h-5 w-5" />
-        </Button>
+        <AlertBell />
 
         <div className="w-px h-6 bg-border mx-1" />
 

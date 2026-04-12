@@ -15,8 +15,11 @@ import { DashboardPage } from '@/pages/DashboardPage'
 import { VehiclesPage } from '@/pages/VehiclesPage'
 import { VehicleDetailPage } from '@/pages/VehicleDetailPage'
 import { DriversPage } from '@/pages/DriversPage'
-
-// Placeholder page for routes not yet implemented
+import { ExpensesPage } from '@/pages/ExpensesPage'
+import { MaintenancesPage } from '@/pages/MaintenancesPage'
+import { DocumentsPage } from '@/pages/DocumentsPage'
+import { AlertsPage } from '@/pages/AlertsPage'
+import { UsersPage } from '@/pages/UsersPage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 
 // ── Route guards ──────────────────────────────────────────────────────────────
@@ -34,16 +37,6 @@ function PublicRoute() {
 function RoleGuard({ roles }: { roles: UserRole[] }) {
   const { hasRole } = useAuth()
   return hasRole(...roles) ? <Outlet /> : <Navigate to="/dashboard" replace />
-}
-
-// ── Placeholder for unimplemented pages (Phase 2+) ───────────────────────────
-function ComingSoon({ title }: { title: string }) {
-  return (
-    <div className="flex flex-col items-center justify-center h-64 gap-4">
-      <h2 className="text-2xl font-semibold text-foreground">{title}</h2>
-      <p className="text-muted-foreground">Implementação prevista na Fase 2</p>
-    </div>
-  )
 }
 
 // ── Router ────────────────────────────────────────────────────────────────────
@@ -76,20 +69,20 @@ export function AppRouter() {
           <Route path="/drivers" element={<DriversPage />} />
 
           {/* Expenses */}
-          <Route path="/expenses" element={<ComingSoon title="Despesas" />} />
+          <Route path="/expenses" element={<ExpensesPage />} />
 
           {/* Maintenances */}
-          <Route path="/maintenances" element={<ComingSoon title="Manutenções" />} />
+          <Route path="/maintenances" element={<MaintenancesPage />} />
 
           {/* Documents */}
-          <Route path="/documents" element={<ComingSoon title="Documentos" />} />
+          <Route path="/documents" element={<DocumentsPage />} />
 
           {/* Alerts */}
-          <Route path="/alerts" element={<ComingSoon title="Central de Alertas" />} />
+          <Route path="/alerts" element={<AlertsPage />} />
 
           {/* Users – ADMIN only */}
           <Route element={<RoleGuard roles={['ADMIN']} />}>
-            <Route path="/users" element={<ComingSoon title="Usuários" />} />
+            <Route path="/users" element={<UsersPage />} />
           </Route>
         </Route>
       </Route>

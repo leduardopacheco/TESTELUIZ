@@ -1,15 +1,13 @@
 import Redis from 'ioredis'
 import { env } from './env'
 
-export const redis = new Redis(env.REDIS_URL, {
-  maxRetriesPerRequest: 3,
-  lazyConnect: true,
-})
+export const redis = env.REDIS_URL
+  ? new Redis(env.REDIS_URL, { maxRetriesPerRequest: 3, lazyConnect: true })
+  : null
 
-redis.on('connect', () => {
-  console.info('✓ Redis connected')
-})
-
-redis.on('error', (err) => {
-  console.error('Redis connection error:', err.message)
-})
+if (redis) {
+  redis.on('connect', () => console.info('✓ Redis connected'))
+  redis.on('error', (err) => console.error('Redis connection error:', err.message))
+} else {
+  console.info('ℹ Redis not configured — skipping')
+}
