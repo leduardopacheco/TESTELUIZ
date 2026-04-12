@@ -1,98 +1,72 @@
 # Deploy — Fleet Manager
 
-Stack gratuita: **Neon.tech** (DB) · **Fly.io** (Backend) · **Netlify** (Frontend)
+Stack gratuita (sem cartão de crédito): **Neon.tech** (DB) · **Render.com** (Backend) · **Netlify** (Frontend) · **UptimeRobot** (anti-sleep)
 
 ---
 
-## 1. Banco de dados — Neon.tech (~3 min)
+## 1. Banco de dados — Neon.tech ✅ (já feito)
 
-1. Acesse [neon.tech](https://neon.tech) → criar conta → **New Project**
-2. Nome: `fleet-manager` · Region: `US East (Ohio)`
-3. Na tela do projeto, clique em **Connection string**
-4. Selecione **Prisma** no dropdown — vai mostrar duas URLs:
-   - `DATABASE_URL` (pooled) — copie
-   - `DIRECT_URL` (direct) — copie
+Migration já aplicada. Guarde as duas URLs:
+- `DATABASE_URL` = `postgresql://neondb_owner:...@ep-soft-silence-acbakmqq.sa-east-1.aws.neon.tech/neondb?sslmode=require`
+- `DIRECT_URL` = mesma URL acima
 
 ---
 
-## 2. Backend — Fly.io (~10 min)
+## 2. Backend — Render.com (~5 min)
 
-### Instalar CLI
-```bash
-brew install flyctl   # macOS
-```
+1. Acesse [render.com](https://render.com) → **New** → **Web Service**
+2. Conecte o repositório `gregoryjereissati/pfi-fleet-manager`
+3. Render detecta o `render.yaml` automaticamente — clique **Apply**
+4. Nas **Environment Variables**, preencha manualmente as 3 marcadas como `sync: false`:
 
-### Login e criar app
-```bash
-cd backend
-flyctl auth login
-flyctl launch --no-deploy   # escolha região: gru (São Paulo)
-```
-> Aceite o `fly.toml` existente quando perguntado.
+   | Variável | Valor |
+   |----------|-------|
+   | `DATABASE_URL` | `postgresql://neondb_owner:npg_EKy0YxjmND4W@ep-soft-silence-acbakmqq.sa-east-1.aws.neon.tech/neondb?sslmode=require` |
+   | `DIRECT_URL` | mesma URL acima |
+   | `CORS_ORIGIN` | (preencher após criar o site no Netlify, ex: `https://fleet-manager.netlify.app`) |
 
-### Configurar variáveis de ambiente
-```bash
-flyctl secrets set \
-  DATABASE_URL="postgresql://..." \
-  DIRECT_URL="postgresql://..." \
-  JWT_SECRET="$(openssl rand -hex 32)" \
-  JWT_REFRESH_SECRET="$(openssl rand -hex 32)" \
-  JWT_EXPIRES_IN="8h" \
-  CORS_ORIGIN="https://SEU-SITE.netlify.app" \
-  NODE_ENV="production"
-```
+5. Clique **Create Web Service** → aguardar ~3 min para o primeiro deploy
 
-### Deploy
-```bash
-flyctl deploy
-```
-
-### Verificar
-```bash
-flyctl logs
-# Deve aparecer: ✓ Server running · ✓ Database connected
-```
-
-A URL do backend será: `https://fleet-manager-api.fly.dev`
+A URL do backend será algo como: `https://fleet-manager-api.onrender.com`
 
 ---
 
 ## 3. Frontend — Netlify (~5 min)
 
 1. Acesse [netlify.com](https://netlify.com) → **Add new site** → **Import from Git**
-2. Selecione o repositório `gregoryjereissati/pfi-fleet-manager`
-3. Configurações de build:
-   - **Base directory**: `frontend`
-   - **Build command**: `npm run build`
-   - **Publish directory**: `frontend/dist`
-4. Em **Environment variables**, adicione:
-   ```
-   VITE_API_URL = https://fleet-manager-api.fly.dev
-   ```
-5. Clique em **Deploy site**
+2. Selecione `gregoryjereissati/pfi-fleet-manager`
+3. O `netlify.toml` na raiz já configura tudo automaticamente
+4. Em **Environment Variables**, adicione:
 
-> O `netlify.toml` na raiz já define tudo isso automaticamente.
+   | Variável | Valor |
+   |----------|-------|
+   | `VITE_API_URL` | `https://fleet-manager-api.onrender.com` |
 
----
+5. Clique **Deploy site**
 
-## 4. Atualizar CORS_ORIGIN no Fly.io
-
-Após o Netlify gerar a URL do site (ex: `https://amazing-name-123.netlify.app`):
-
-```bash
-cd backend
-flyctl secrets set CORS_ORIGIN="https://amazing-name-123.netlify.app"
-flyctl deploy
-```
+Após o deploy, copie a URL do Netlify e atualize `CORS_ORIGIN` no Render.
 
 ---
 
-## Resumo de custos
+## 4. Anti-sleep — UptimeRobot (~2 min)
 
-| Serviço | Plano | Limite |
-|---------|-------|--------|
-| Neon.tech | Free | 0.5 GB armazenamento |
-| Fly.io | Free | 3 VMs 256MB, sempre ligado |
-| Netlify | Free | 100 GB bandwidth/mês |
+O Render free dorme após 15 min sem acesso. Para evitar:
 
-**Total: R$ 0,00/mês** para até ~50 usuários simultâneos.
+1. Acesse [uptimerobot.com](https://uptimerobot.com) → criar conta gratuita
+2. **New Monitor** → tipo **HTTP(s)**
+3. URL: `https://fleet-manager-api.onrender.com/health`
+4. Intervalo: **5 minutes**
+5. Salvar
+
+Pronto — o backend fica sempre acordado.
+
+---
+
+## Resumo final
+
+| Serviço | URL | Custo |
+|---------|-----|-------|
+| Neon.tech | banco de dados | R$ 0 |
+| Render.com | backend API | R$ 0 |
+| Netlify | frontend | R$ 0 |
+| UptimeRobot | anti-sleep | R$ 0 |
